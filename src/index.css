@@ -661,17 +661,17 @@ button {
   z-index: 4;
   display: grid;
   justify-items: center;
-  margin-top: 52px;
+  margin-top: 90px; /* sebelumnya 52px, diturunkan biar aman di bawah gelombang krem */
   color: var(--aurelle-ivory);
 }
 
 .aurelle-bride__copy h3 {
-  max-width: 17.5ch;
+  max-width: 19ch;
   margin: 0 0 14px;
   font-family: var(--aurelle-script);
-  font-size: clamp(2.85rem, 9.6vw, 3.45rem);
+  font-size: clamp(2.2rem, 7.2vw, 2.7rem); /* diperkecil dari 2.85-3.45rem */
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.15;
   text-shadow: 0 0.35px 0 currentColor;
 }
 
@@ -820,7 +820,7 @@ button {
   z-index: 4;
   display: grid;
   justify-items: center;
-  margin-top: 52px;
+  margin-top: 76px; /* sebelumnya 52px */
   color: var(--aurelle-burgundy);
 }
 
@@ -829,9 +829,9 @@ button {
   margin: 0 0 14px;
   color: var(--aurelle-burgundy);
   font-family: var(--aurelle-script);
-  font-size: clamp(2.55rem, 8.6vw, 3.2rem);
+  font-size: clamp(2.1rem, 7vw, 2.6rem); /* diperkecil dari 2.55-3.2rem */
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.15;
   text-shadow: 0 0.35px 0 currentColor;
 }
 

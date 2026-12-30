@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { WEDDING_DATA, WishEntry, WishlistItem } from './data/wedding';
 import { WishlistIllustration } from './components/WishlistIllustrations';
+import { db } from './firebase';
+import { collection, addDoc, onSnapshot, query, orderBy } from 'firebase/firestore';
 
-const WISHES_STORAGE_KEY = 'iw_wedding_wishes_v1';
 const CLAIMS_STORAGE_KEY = 'iw_wedding_gift_claims_v1';
 const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
@@ -75,19 +76,8 @@ export default function App() {
   const [claimName, setClaimName] = useState('');
   const [claimStatus, setClaimStatus] = useState('');
 
-  // Wishes state
-  const [wishes, setWishes] = useState<WishEntry[]>(() => {
-    try {
-      const saved = window.localStorage.getItem(WISHES_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as WishEntry[];
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch {
-      // ignore storage errors
-    }
-    return WEDDING_DATA.initialWishes;
-  });
+  // Wishes state (real-time dari Firebase Firestore)
+  const [wishes, setWishes] = useState<WishEntry[]>(WEDDING_DATA.initialWishes);
   const [wishName, setWishName] = useState('');
   const [wishMessage, setWishMessage] = useState('');
   const [wishStatus, setWishStatus] = useState('');
@@ -97,6 +87,27 @@ export default function App() {
   const rootRef = useRef<HTMLElement | null>(null);
 
   const guestGreeting = useMemo(() => getGuestGreeting(), []);
+
+  // Listen real-time Wedding Wishes from Firestore
+  useEffect(() => {
+    const q = query(collection(db, 'wishes'), orderBy('createdAt', 'desc'));
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        const list: WishEntry[] = snapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...(doc.data() as Omit<WishEntry, 'id'>),
+        }));
+        if (list.length > 0) {
+          setWishes(list);
+        }
+      },
+      (err) => {
+        console.error('Gagal memuat ucapan dari Firebase:', err);
+      }
+    );
+    return () => unsubscribe();
+  }, []);
 
   // Sync mobile app height & reduced motion
   useEffect(() => {
@@ -292,13 +303,25 @@ export default function App() {
     setRsvpModalOpen(true);
   };
 
-  const handleRsvpConfirm = () => {
+  const handleRsvpConfirm = async () => {
     if (!rsvpAttendance) return;
-    setRsvpConfirmed({
+    const payload = {
       name: rsvpName.trim(),
       phone: rsvpPhone.trim(),
       attendance: rsvpAttendance,
       guests: rsvpAttendance === 'yes' ? rsvpGuests || '1' : null,
+      createdAt: new Date().toISOString(),
+    };
+    try {
+      await addDoc(collection(db, 'rsvps'), payload);
+    } catch (err) {
+      console.error('Gagal simpan RSVP ke Firebase:', err);
+    }
+    setRsvpConfirmed({
+      name: payload.name,
+      phone: payload.phone,
+      attendance: payload.attendance,
+      guests: payload.guests,
     });
     setRsvpModalOpen(false);
   };
@@ -357,8 +380,8 @@ export default function App() {
     saveReservedIds(reservedGiftIds.filter((id) => id !== giftId));
   };
 
-  // Wishes submit handler
-  const handleWishSubmit = (e: React.FormEvent) => {
+  // Wishes submit handler (simpan ke Firebase Firestore)
+  const handleWishSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const name = wishName.trim();
     const message = wishMessage.trim();
@@ -368,24 +391,20 @@ export default function App() {
     }
 
     const now = new Date();
-    const newWish: WishEntry = {
-      id: `wish-${Date.now()}`,
-      name,
-      message,
-      createdAt: now.toISOString(),
-      createdAtLabel: formatWishDate(now),
-    };
-
-    const nextWishes = [newWish, ...wishes];
-    setWishes(nextWishes);
     try {
-      window.localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(nextWishes));
-    } catch {
-      // ignore storage errors
+      await addDoc(collection(db, 'wishes'), {
+        name,
+        message,
+        createdAt: now.toISOString(),
+        createdAtLabel: formatWishDate(now),
+      });
+      setWishName('');
+      setWishMessage('');
+      setWishStatus('Thank you. Your wish has been added.');
+    } catch (err) {
+      console.error('Gagal kirim ucapan ke Firebase:', err);
+      setWishStatus('Oops, gagal mengirim ucapan. Coba lagi ya.');
     }
-    setWishName('');
-    setWishMessage('');
-    setWishStatus('Thank you. Your wish has been added.');
     window.setTimeout(() => setWishStatus(''), 3000);
   };
 
@@ -870,9 +889,7 @@ export default function App() {
                   <h2>{WEDDING_DATA.gift.title}</h2>
                   <p className="aurelle-gift__headline">{WEDDING_DATA.gift.headline}</p>
 
-                  
-
-                <div className="aurelle-gift__panel">
+                  <div className="aurelle-gift__panel">
                     <details className="aurelle-gift__details" open>
                       <summary>View Bank Detail</summary>
                       <div className="aurelle-gift__accounts">
@@ -1028,6 +1045,9 @@ export default function App() {
                     <span>&#9829;</span>
                   </div>
                   <small>{WEDDING_DATA.copyright}</small>
+                  <small style={{ display: 'block', marginTop: '4px', opacity: 0.85 }}>
+                    Personally Designed with Love
+                  </small>
                 </div>
               </section>
             </div>
