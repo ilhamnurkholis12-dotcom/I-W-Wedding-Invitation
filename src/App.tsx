@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { WEDDING_DATA, WishEntry, WishlistItem } from './data/wedding';
-import { WishlistIllustration } from './components/WishlistIllustrations';
 import { db } from './firebase';
 import { collection, addDoc, onSnapshot, query, orderBy } from 'firebase/firestore';
 
