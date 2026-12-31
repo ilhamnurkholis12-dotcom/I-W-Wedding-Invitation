@@ -3171,3 +3171,21 @@ button {
 .aurelle-gift__details[open] > summary {
   animation: none !important;
 }
+
+.aurelle-verse__bismillah {
+  position: absolute;
+  top: 3rem;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  margin: 0 auto;
+  padding: 0 0.75rem;
+  text-align: center;
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: clamp(1.35rem, 4.8vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: #3b0d14;
+  white-space: nowrap;
+  pointer-events: none;
+}

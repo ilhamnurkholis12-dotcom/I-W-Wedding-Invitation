@@ -525,15 +525,25 @@ export default function App() {
                 data-aurelle-verse
               >
                 <div className="aurelle-verse__background" aria-hidden="true" />
-                <p className="aurelle-verse__bismillah"></p>
+                <img
+                  src="/assets/bismillah.png"
+                  alt="Bismillahirrahmanirrahim"
+                  className="aurelle-verse__bismillah-img"
+                />
                 <div className="aurelle-verse__arch" aria-hidden="true" />
                 <div className="aurelle-verse__paper" aria-hidden="true" />
                 <div className="aurelle-verse__content">
-                  <div className="aurelle-verse__leaf aurelle-verse__leaf--top" aria-hidden="true" />
+                  <div
+                    className="aurelle-verse__leaf aurelle-verse__leaf--top"
+                    aria-hidden="true"
+                  />
                   <blockquote>
                     <p>&ldquo;{WEDDING_DATA.scripture.text}&rdquo;</p>
                   </blockquote>
-                  <div className="aurelle-verse__leaf aurelle-verse__leaf--middle" aria-hidden="true" />
+                  <div
+                    className="aurelle-verse__leaf aurelle-verse__leaf--middle"
+                    aria-hidden="true"
+                  />
                   <p className="aurelle-verse__reference">{WEDDING_DATA.scripture.reference}</p>
                 </div>
               </section>
