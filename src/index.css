@@ -3158,9 +3158,11 @@ button {
   }
 }
 
-/* Saat tertutup: tombol berdenyut halus */
+/* Saat tertutup: tombol tetap rata tengah & berdenyut halus */
 .aurelle-gift__details:not([open]) > summary {
-  display: inline-block;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   animation: buttonZoomPulse 2.2s ease-in-out infinite !important;
   will-change: transform;
 }
