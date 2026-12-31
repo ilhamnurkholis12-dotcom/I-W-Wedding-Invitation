@@ -3138,9 +3138,9 @@ button {
 }
 
 /* ============================================
-   Rapikan teks Closing agar tidak tertutup segel hati merah
+   Rapikan teks Closing agar pas di tengah kartu
    ============================================ */
 .aurelle-closing__note p {
-  padding-top: 28px !important;
-  line-height: 1.55 !important;
+  padding-top: 12px !important;
+  line-height: 1.42 !important;
 }
