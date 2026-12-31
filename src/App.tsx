@@ -163,16 +163,37 @@ export default function App() {
   }, [pauseMusic, playMusic]);
 
   useEffect(() => {
-    const onVisibilityChange = () => {
-      if (document.hidden) pauseMusic();
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    // 1. Ambil posisi detik terakhir saat halaman sempat ter-reload di HP
+    const savedTime = sessionStorage.getItem('iw_wedding_audio_time');
+    if (savedTime) {
+      audio.currentTime = parseFloat(savedTime);
+    }
+
+    // 2. Simpan posisi detik lagu secara berkala selama musik berjalan
+    const handleTimeUpdate = () => {
+      if (!audio.paused) {
+        sessionStorage.setItem('iw_wedding_audio_time', String(audio.currentTime));
+      }
     };
-    document.addEventListener('visibilitychange', onVisibilityChange);
-    window.addEventListener('pagehide', pauseMusic);
+
+    // 3. Saat balik ke tab, pastikan lagu tetap jalan kalau sebelumnya statusnya playing
+    const handleVisibilityChange = () => {
+      if (!document.hidden && isPlaying && audio.paused) {
+        audio.play().catch(() => {});
+      }
+    };
+
+    audio.addEventListener('timeupdate', handleTimeUpdate);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     return () => {
-      document.removeEventListener('visibilitychange', onVisibilityChange);
-      window.removeEventListener('pagehide', pauseMusic);
+      audio.removeEventListener('timeupdate', handleTimeUpdate);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
-  }, [pauseMusic]);
+  }, [isPlaying]);
 
   // IntersectionObserver for smooth scroll reveals inside .aurelle-scroll
   useEffect(() => {
@@ -974,7 +995,7 @@ export default function App() {
                   </div>
                 </div>
               </section>
-              
+
               {/* 9. Wedding Wishes */}
               <section
                 className="aurelle-wishes"
