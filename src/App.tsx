@@ -539,7 +539,11 @@ export default function App() {
 
                 <div className="aurelle-bride__copy">
                   <h3>
-                    <span>{WEDDING_DATA.couple.bride.fullName}</span>
+                    <span>
+                      Winda Amelia
+                      <br />
+                      Utami, S. Pd.
+                    </span>
                   </h3>
                   <div className="aurelle-profile-parent-group">
                     <p>{WEDDING_DATA.couple.bride.childLabel}</p>

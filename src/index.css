@@ -3015,3 +3015,132 @@ button {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ============================================
+   Animasi Elegan Section Ayat (Q.S. Ar-Rum: 21)
+   + Tangkai daun bergoyang halus terus-menerus
+   ============================================ */
+
+@keyframes verseArchReveal {
+  0% {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes verseLeafSpread {
+  0% {
+    opacity: 0;
+    scale: 0.5 1;
+    translate: 0 12px;
+  }
+  100% {
+    opacity: 1;
+    scale: 1 1;
+    translate: 0 0;
+  }
+}
+
+/* Gerakan ayunan angin lebih terasa & hidup */
+@keyframes verseLeafSway {
+  0%, 100% {
+    rotate: -3.5deg;
+    translate: -4px 1px;
+  }
+  50% {
+    rotate: 3.5deg;
+    translate: 4px -2px;
+  }
+}
+
+@keyframes verseTextFloat {
+  0% {
+    opacity: 0;
+    translate: 0 26px;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Kondisi awal saat undangan belum dibuka */
+.aurelle-preview:not(.is-open) .aurelle-verse__arch,
+.aurelle-preview:not(.is-open) .aurelle-verse__paper,
+.aurelle-preview:not(.is-open) .aurelle-verse__leaf--top,
+.aurelle-preview:not(.is-open) .aurelle-verse__content blockquote,
+.aurelle-preview:not(.is-open) .aurelle-verse__leaf--middle,
+.aurelle-preview:not(.is-open) .aurelle-verse__reference {
+  opacity: 0 !important;
+}
+
+/* Jalankan animasi begitu tombol Open Invitation diklik (.is-open) */
+.aurelle-preview.is-open .aurelle-verse__arch,
+.aurelle-preview.is-open .aurelle-verse__paper {
+  animation: verseArchReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both !important;
+}
+
+/* Tangkai atas: muncul melebar lalu goyang lebih jelas */
+.aurelle-preview.is-open .aurelle-verse__leaf--top {
+  transform-origin: center center;
+  animation:
+    verseLeafSpread 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both,
+    verseLeafSway 2.8s ease-in-out 1.55s infinite !important;
+}
+
+.aurelle-preview.is-open .aurelle-verse__content blockquote {
+  animation: verseTextFloat 1s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both !important;
+}
+
+/* Tangkai bawah: goyang berlawanan arah biar makin natural */
+.aurelle-preview.is-open .aurelle-verse__leaf--middle {
+  transform-origin: center center;
+  animation:
+    verseLeafSpread 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.2s both,
+    verseLeafSway 3.1s ease-in-out 2.0s infinite reverse !important;
+}
+
+/* Q.S. Ar-Rum : 21 — sekalian kita rapikan posisinya sedikit ke atas biar nggak nabrak renda bawah */
+.aurelle-preview.is-open .aurelle-verse__reference {
+  margin-top: -12px !important;
+  animation: verseTextFloat 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.4s both !important;
+}
+
+/* Rapikan posisi & proporsi isi TANPA menimpa translateX(-50%) bawaan */
+.aurelle-verse__content {
+  translate: 0 -48px !important; /* Tarik seluruh isi ke atas, posisi horizontal tetap di tengah! */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.aurelle-verse__leaf--top {
+  margin-bottom: 18px !important;
+}
+
+.aurelle-verse__content blockquote {
+  margin: 0 !important;
+}
+
+.aurelle-verse__leaf--middle {
+  margin-top: 22px !important;
+  margin-bottom: 10px !important;
+}
+
+.aurelle-preview.is-open .aurelle-verse__reference {
+  margin-top: 0 !important;
+  animation: verseTextFloat 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.4s both !important;
+}
+
+/* ============================================
+   Rapikan teks Closing agar tidak tertutup segel hati merah
+   ============================================ */
+.aurelle-closing__note p {
+  padding-top: 28px !important;
+  line-height: 1.55 !important;
+}
