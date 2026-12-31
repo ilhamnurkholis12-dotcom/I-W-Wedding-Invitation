@@ -78,8 +78,8 @@ export const WEDDING_DATA = {
     wishesPhoto: '/assets/memoir-gallery-8.jpg',
   },
   scripture: {
-    text: 'And among His (Allah\'s) Signs is this, that He created for you wives from among yourselves, that you may find repose in them, and He has put between you affection and mercy. Verily, in that are indeed signs for a people who reflect.',
-    reference: 'Q.S. Ar-Rum : 21',
+    text: "And of His (Allah's) signs is that He created for you from yourselves mates, that you may find tranquility in them, and He placed between you affection and mercy. Indeed, in that are signs for a people who give thought.",
+    reference: 'QS. Ar-Rum: 21',
   },
   story: {
     title: 'Our Story',
