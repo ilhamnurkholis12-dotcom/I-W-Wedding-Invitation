@@ -3144,3 +3144,28 @@ button {
   padding-top: 12px !important;
   line-height: 1.42 !important;
 }
+
+/* ============================================
+   Animasi Zoom In - Zoom Out tombol Gift
+   (Sama seperti tombol Open Google Maps)
+   ============================================ */
+@keyframes buttonZoomPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+/* Saat tertutup: tombol berdenyut halus */
+.aurelle-gift__details:not([open]) > summary {
+  display: inline-block;
+  animation: buttonZoomPulse 2.2s ease-in-out infinite !important;
+  will-change: transform;
+}
+
+/* Saat sudah diklik/dibuka: animasi berhenti biar nyaman dibaca */
+.aurelle-gift__details[open] > summary {
+  animation: none !important;
+}
