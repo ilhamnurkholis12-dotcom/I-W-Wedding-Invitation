@@ -525,6 +525,7 @@ export default function App() {
                 data-aurelle-verse
               >
                 <div className="aurelle-verse__background" aria-hidden="true" />
+                <p className="aurelle-verse__bismillah"></p>
                 <div className="aurelle-verse__arch" aria-hidden="true" />
                 <div className="aurelle-verse__paper" aria-hidden="true" />
                 <div className="aurelle-verse__content">
