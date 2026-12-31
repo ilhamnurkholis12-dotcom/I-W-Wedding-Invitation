@@ -894,7 +894,8 @@ export default function App() {
                   <p className="aurelle-gift__headline">{WEDDING_DATA.gift.headline}</p>
 
                   <div className="aurelle-gift__panel">
-                    <details className="aurelle-gift__details" open>
+                    {/* Tombol 1: Detail Rekening Bank */}
+                    <details className="aurelle-gift__details">
                       <summary>View Bank Detail</summary>
                       <div className="aurelle-gift__accounts">
                         {WEDDING_DATA.gift.accounts.map((acc) => {
@@ -935,42 +936,45 @@ export default function App() {
                       </div>
                     </details>
 
-                    {/* Kartu Alamat Pengiriman (Item Gift) */}
-                    <div className="aurelle-gift__accounts" style={{ marginTop: '2rem' }}>
-                      <div className="aurelle-gift__account">
-                        <span>{WEDDING_DATA.gift.giftAddress.label}</span>
-                        <strong style={{ display: 'block', margin: '0.5rem 0' }}>
-                          {WEDDING_DATA.gift.giftAddress.recipient}
-                        </strong>
-                        <p style={{ lineHeight: 1.6, marginBottom: '1rem' }}>
-                          {WEDDING_DATA.gift.giftAddress.address}
-                        </p>
-                        <button
-                          type="button"
-                          className="aurelle-gift__copy"
-                          style={{
-                            width: 'auto',
-                            padding: '0.6rem 1.25rem',
-                            borderRadius: '999px',
-                            fontSize: '0.75rem',
-                            letterSpacing: '0.1em',
-                            textTransform: 'uppercase',
-                          }}
-                          onClick={() => {
-                            navigator.clipboard.writeText(
-                              `${WEDDING_DATA.gift.giftAddress.recipient}\n${WEDDING_DATA.gift.giftAddress.address}`
-                            );
-                            alert('Alamat berhasil disalin!');
-                          }}
-                        >
-                          Copy Address
-                        </button>
+                    {/* Tombol 2: Detail Alamat Pengiriman (Item Gift) */}
+                    <details className="aurelle-gift__details" style={{ marginTop: '1rem' }}>
+                      <summary>Gift Delivery Detail</summary>
+                      <div className="aurelle-gift__accounts">
+                        <div className="aurelle-gift__account">
+                          <span>{WEDDING_DATA.gift.giftAddress.label}</span>
+                          <strong style={{ display: 'block', margin: '0.5rem 0' }}>
+                            {WEDDING_DATA.gift.giftAddress.recipient}
+                          </strong>
+                          <p style={{ lineHeight: 1.6, marginBottom: '1rem' }}>
+                            {WEDDING_DATA.gift.giftAddress.address}
+                          </p>
+                          <button
+                            type="button"
+                            className="aurelle-gift__copy"
+                            style={{
+                              width: 'auto',
+                              padding: '0.6rem 1.25rem',
+                              borderRadius: '999px',
+                              fontSize: '0.75rem',
+                              letterSpacing: '0.1em',
+                              textTransform: 'uppercase',
+                            }}
+                            onClick={() => {
+                              navigator.clipboard.writeText(
+                                `${WEDDING_DATA.gift.giftAddress.recipient}\n${WEDDING_DATA.gift.giftAddress.address}`
+                              );
+                              alert('Alamat berhasil disalin!');
+                            }}
+                          >
+                            Copy Address
+                          </button>
+                        </div>
                       </div>
-                    </div>
+                    </details>
                   </div>
                 </div>
               </section>
-
+              
               {/* 9. Wedding Wishes */}
               <section
                 className="aurelle-wishes"
