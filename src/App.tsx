@@ -76,6 +76,14 @@ function CountdownTimer({ targetDate }: { targetDate: string }) {
           <span>Seconds</span>
         </div>
       </div>
+      <a
+        href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=The+Wedding+of+Ilham+%26+Winda&dates=20270612T003000Z/20270612T070000Z&details=Mohon+doa+restu+dan+kehadiran+Bapak/Ibu/Saudara/i+pada+acara+pernikahan+kami.&location=Lokasi+Acara+Kamu"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="aurelle-countdown__calendar-btn"
+      >
+        Add to Calendar
+      </a>
       <div className="aurelle-countdown__leaf" aria-hidden="true" />
     </div>
   );

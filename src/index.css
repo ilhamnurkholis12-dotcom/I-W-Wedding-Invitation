@@ -3291,3 +3291,36 @@ button {
   /* Ubah warna tangkai putih/krem menjadi burgundy serasi */
   filter: brightness(0) saturate(100%) invert(7%) sepia(48%) saturate(3007%) hue-rotate(325deg) brightness(92%) contrast(97%);
 }
+
+/* Button Add to Calendar dengan animasi dinamis zoom in-out */
+.aurelle-countdown__calendar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin-top: 1.5rem;
+  padding: 0 24px;
+  border: 1px solid var(--aurelle-burgundy);
+  border-radius: 999px;
+  background: var(--aurelle-burgundy);
+  color: var(--aurelle-ivory);
+  font-family: var(--aurelle-body);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  animation: buttonZoomPulse 2.2s ease-in-out infinite;
+  will-change: transform;
+  transition: opacity 0.2s ease;
+}
+
+.aurelle-countdown__calendar-btn:hover {
+  opacity: 0.92;
+}
+
+/* Geser ornamen ranting/daun ke bawah tombol */
+.aurelle-countdown__leaf {
+  margin: 1.65rem auto 0 !important;
+}
