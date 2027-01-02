@@ -889,14 +889,14 @@ button {
 }
 
 .aurelle-story__line--two {
-  top: 270px;
+  top: 250px;
   right: -16px;
   height: 240px;
   background-image: url('/assets/aurelle-story-2-DF8VSe7l.webp');
 }
 
 .aurelle-story__line--three {
-  top: 632px;
+  top: 590px;
   height: 165px;
   background-image: url('/assets/aurelle-story-3-C8AkUQw9.webp');
 }
@@ -920,7 +920,7 @@ button {
 
 .aurelle-story__items {
   position: relative;
-  min-height: 850px;
+  min-height: 920px;
 }
 
 .aurelle-story__item {
@@ -934,12 +934,12 @@ button {
 }
 
 .aurelle-story__item--two {
-  top: 366px;
+  top: 356px;
   left: 20px;
 }
 
 .aurelle-story__item--three {
-  top: 632px;
+  top: 696px;
   left: 0;
 }
 
@@ -3192,7 +3192,7 @@ button {
 
 /* Jalan 1x saja (forwards/both, tanpa infinite) begitu cover dibuka */
 .aurelle-preview.is-open .aurelle-verse__bismillah-img {
-  animation: bismillahRevealRTL 3.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.7s 1 both;
+  animation: bismillahFadeZoom 3.2s cubic-bezier(0.22, 1, 0.36, 1) 0.8s 1 both;
 }
 
 @keyframes bismillahRevealRTL {
