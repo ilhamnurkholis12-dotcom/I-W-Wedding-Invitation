@@ -105,8 +105,8 @@ export const WEDDING_DATA = {
     {
       id: 'ceremony',
       title: 'Akad Ceremony',
-      dateDisplay: '13 . 06 . 27',
-      day: 'Sunday',
+      dateDisplay: '12 . 06 . 27',
+      day: 'Saturday',
       note: 'Family only',
       timeDisplay: '07.30 - 10.00 WIB',
       venue: "Bride's Home",
@@ -116,14 +116,14 @@ export const WEDDING_DATA = {
         monthLabel: 'June 2027',
         startOffset: 2, // June 1, 2027 is Tuesday
         daysInMonth: 30,
-        markedDay: 13, // June 13, 2027 is Sunday
+        markedDay: 12, // June 12, 2027 is Saturday
       },
     },
     {
       id: 'reception',
       title: 'Wedding Reception',
-      dateDisplay: '13 . 06 . 27',
-      day: 'Sunday',
+      dateDisplay: '12 . 06 . 27',
+      day: 'Saturday',
       timeDisplay: '11.00 - 14.30 WIB',
       venue: "Bride's Home",
       address: 'Desa Sasagaran, Kec. Kebonpedes, Kabupaten Sukabumi, Jawa Barat 43194',
@@ -132,7 +132,7 @@ export const WEDDING_DATA = {
         monthLabel: 'June 2027',
         startOffset: 2,
         daysInMonth: 30,
-        markedDay: 13,
+        markedDay: 12,
       },
     },
   ] as EventItem[],

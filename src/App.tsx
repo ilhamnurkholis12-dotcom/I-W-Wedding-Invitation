@@ -704,8 +704,7 @@ export default function App() {
               {/* 5. Event Details */}
               <section className="aurelle-event" aria-label="Wedding event section">
                 <div className="aurelle-event__background" aria-hidden="true" />
-                <CountdownTimer targetDate="2027-06-13T07:30:00+07:00" />
-
+                <CountdownTimer targetDate="2027-06-12T07:30:00+07:00" />
                 {WEDDING_DATA.events.map((event, idx) => (
                   <React.Fragment key={event.id}>
                     <article className="aurelle-event__card">
