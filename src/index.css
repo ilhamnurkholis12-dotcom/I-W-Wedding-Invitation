@@ -3184,24 +3184,28 @@ button {
   height: auto;
   pointer-events: none;
   mix-blend-mode: multiply;
-  clip-path: inset(0 0 0 100%);
   opacity: 0;
+  -webkit-clip-path: inset(0 0 0 100%);
+  clip-path: inset(0 0 0 100%);
+  will-change: clip-path, opacity;
 }
 
-/* Animasi muncul dari kanan ke kiri saat section ayat terlihat */
-[data-aurelle-verse].is-aurelle-visible .aurelle-verse__bismillah-img {
-  animation: bismillahRevealRTL 2.2s cubic-bezier(0.25, 0.1, 0.25, 1) 0.2s forwards;
+/* Jalan 1x saja (forwards/both, tanpa infinite) begitu cover dibuka */
+.aurelle-preview.is-open .aurelle-verse__bismillah-img {
+  animation: bismillahRevealRTL 3.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.7s 1 both;
 }
 
 @keyframes bismillahRevealRTL {
   0% {
+    -webkit-clip-path: inset(0 0 0 100%);
     clip-path: inset(0 0 0 100%);
-    opacity: 0.2;
+    opacity: 0;
   }
-  15% {
+  8% {
     opacity: 1;
   }
   100% {
+    -webkit-clip-path: inset(0 0 0 0);
     clip-path: inset(0 0 0 0);
     opacity: 1;
   }
