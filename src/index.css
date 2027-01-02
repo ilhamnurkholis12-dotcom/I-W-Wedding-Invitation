@@ -3285,3 +3285,17 @@ button {
   margin-top: 0.25rem;
   opacity: 0.78;
 }
+
+/* Ornamen tangkai daun tipis di bawah Save The Date */
+.aurelle-countdown__leaf {
+  width: 140px;
+  height: 24px;
+  margin: 1.5rem auto 0;
+  background-image: url('/assets/aurelle-leaf-line-CI6UG3V0.webp');
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.85;
+  /* Ubah warna tangkai putih/krem menjadi burgundy serasi */
+  filter: brightness(0) saturate(100%) invert(7%) sepia(48%) saturate(3007%) hue-rotate(325deg) brightness(92%) contrast(97%);
+}

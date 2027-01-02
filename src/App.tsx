@@ -76,6 +76,7 @@ function CountdownTimer({ targetDate }: { targetDate: string }) {
           <span>Seconds</span>
         </div>
       </div>
+      <div className="aurelle-countdown__leaf" aria-hidden="true" />
     </div>
   );
 }
