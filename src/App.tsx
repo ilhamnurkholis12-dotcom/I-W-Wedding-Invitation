@@ -36,6 +36,50 @@ function getGuestGreeting(): string {
   return WEDDING_DATA.defaultGuest;
 }
 
+function CountdownTimer({ targetDate }: { targetDate: string }) {
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  useEffect(() => {
+    const target = new Date(targetDate).getTime();
+    const update = () => {
+      const diff = Math.max(0, target - Date.now());
+      setTimeLeft({
+        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((diff / (1000 * 60)) % 60),
+        seconds: Math.floor((diff / 1000) % 60),
+      });
+    };
+    update();
+    const timer = window.setInterval(update, 1000);
+    return () => window.clearInterval(timer);
+  }, [targetDate]);
+
+  return (
+    <div className="aurelle-countdown">
+      <p className="aurelle-countdown__title">Save The Date</p>
+      <div className="aurelle-countdown__grid">
+        <div>
+          <strong>{String(timeLeft.days).padStart(2, '0')}</strong>
+          <span>Hari</span>
+        </div>
+        <div>
+          <strong>{String(timeLeft.hours).padStart(2, '0')}</strong>
+          <span>Jam</span>
+        </div>
+        <div>
+          <strong>{String(timeLeft.minutes).padStart(2, '0')}</strong>
+          <span>Menit</span>
+        </div>
+        <div>
+          <strong>{String(timeLeft.seconds).padStart(2, '0')}</strong>
+          <span>Detik</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [isOpen, setIsOpen] = useState(false);
   const [isReady, setIsReady] = useState(false);
@@ -660,6 +704,7 @@ export default function App() {
               {/* 5. Event Details */}
               <section className="aurelle-event" aria-label="Wedding event section">
                 <div className="aurelle-event__background" aria-hidden="true" />
+                <CountdownTimer targetDate="2027-06-13T08:00:00+07:00" />
 
                 {WEDDING_DATA.events.map((event, idx) => (
                   <React.Fragment key={event.id}>
