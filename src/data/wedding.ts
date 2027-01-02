@@ -49,8 +49,8 @@ export interface WishEntry {
 export const WEDDING_DATA = {
   title: 'Ilham & Winda Wedding Invitation',
   wording: 'THE WEDDING OF',
-  coverDate: '20 JUNE 2027',
-  defaultGuest: 'DEAR MS. ANNISA',
+  coverDate: '13 JUNE 2027',
+  defaultGuest: 'DEAR MR. OKATVIAWAN ARIF',
   musicUrl: '/assets/music-romance.mp3',
   musicTitle: 'Romance Piano',
   musicArtist: 'Wedding Instrumental',
@@ -105,7 +105,7 @@ export const WEDDING_DATA = {
     {
       id: 'ceremony',
       title: 'Akad Ceremony',
-      dateDisplay: '20 . 06 . 27',
+      dateDisplay: '13 . 06 . 27',
       day: 'Sunday',
       note: 'Family only',
       timeDisplay: '07.30 - 10.00 WIB',
@@ -116,13 +116,13 @@ export const WEDDING_DATA = {
         monthLabel: 'June 2027',
         startOffset: 2, // June 1, 2027 is Tuesday
         daysInMonth: 30,
-        markedDay: 20, // June 20, 2027 is Sunday
+        markedDay: 13, // June 13, 2027 is Sunday
       },
     },
     {
       id: 'reception',
       title: 'Wedding Reception',
-      dateDisplay: '20 . 06 . 27',
+      dateDisplay: '13 . 06 . 27',
       day: 'Sunday',
       timeDisplay: '11.00 - 14.30 WIB',
       venue: "Bride's Home",
@@ -132,7 +132,7 @@ export const WEDDING_DATA = {
         monthLabel: 'June 2027',
         startOffset: 2,
         daysInMonth: 30,
-        markedDay: 20,
+        markedDay: 13,
       },
     },
   ] as EventItem[],
