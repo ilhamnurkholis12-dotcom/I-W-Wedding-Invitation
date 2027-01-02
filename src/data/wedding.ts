@@ -49,8 +49,8 @@ export interface WishEntry {
 export const WEDDING_DATA = {
   title: 'Ilham & Winda Wedding Invitation',
   wording: 'THE WEDDING OF',
-  coverDate: '13 JUNE 2027',
-  defaultGuest: 'DEAR MR. OKATVIAWAN ARIF',
+  coverDate: '12 JUNE 2027',
+  defaultGuest: 'DEAR HONORED GUEST',
   musicUrl: '/assets/music-romance.mp3',
   musicTitle: 'Romance Piano',
   musicArtist: 'Wedding Instrumental',
