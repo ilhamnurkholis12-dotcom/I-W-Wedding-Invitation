@@ -61,19 +61,19 @@ function CountdownTimer({ targetDate }: { targetDate: string }) {
       <div className="aurelle-countdown__grid">
         <div>
           <strong>{String(timeLeft.days).padStart(2, '0')}</strong>
-          <span>Hari</span>
+          <span>Days</span>
         </div>
         <div>
           <strong>{String(timeLeft.hours).padStart(2, '0')}</strong>
-          <span>Jam</span>
+          <span>Hours</span>
         </div>
         <div>
           <strong>{String(timeLeft.minutes).padStart(2, '0')}</strong>
-          <span>Menit</span>
+          <span>Minutes</span>
         </div>
         <div>
           <strong>{String(timeLeft.seconds).padStart(2, '0')}</strong>
-          <span>Detik</span>
+          <span>Seconds</span>
         </div>
       </div>
     </div>

@@ -3207,49 +3207,77 @@ button {
   }
 }
 
-/* Countdown Save The Date */
+/* Countdown Save The Date - Minimalist & Centered */
 .aurelle-countdown {
   position: relative;
   z-index: 4;
-  margin: 0 auto 2rem;
-  padding: 1.5rem 1rem 0.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto 2.5rem;
+  padding: 2rem 1.25rem 1.75rem;
   text-align: center;
   color: #3b0d14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .aurelle-countdown__title {
   font-family: 'Great Vibes', 'Cormorant Garamond', serif;
-  font-size: 2rem;
-  margin: 0 0 1rem;
+  font-size: 2.3rem;
+  font-weight: 400;
+  margin: 0 0 1.25rem;
   color: #3b0d14;
+  letter-spacing: 0.02em;
 }
 
 .aurelle-countdown__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.6rem;
-  max-width: 310px;
+  width: 100%;
+  max-width: 300px;
   margin: 0 auto;
+  padding: 0.9rem 0;
+  border-top: 1px solid rgba(59, 13, 20, 0.25);
+  border-bottom: 1px solid rgba(59, 13, 20, 0.25);
 }
 
 .aurelle-countdown__grid div {
-  background: #3b0d14;
-  color: #f6efe6;
-  border-radius: 12px;
-  padding: 0.7rem 0.25rem;
+  position: relative;
+  background: transparent;
+  color: #3b0d14;
+  padding: 0.25rem 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+}
+
+/* Garis pemisah tipis antar angka */
+.aurelle-countdown__grid div:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background: rgba(59, 13, 20, 0.18);
 }
 
 .aurelle-countdown__grid strong {
-  font-size: 1.35rem;
-  line-height: 1.2;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #3b0d14;
 }
 
 .aurelle-countdown__grid span {
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.85;
+  margin-top: 0.25rem;
+  opacity: 0.78;
 }
